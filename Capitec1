@@ -1,0 +1,34 @@
+from dataclasses import dataclass
+from decimal import Decimal
+from datetime import date
+from typing import Optional
+
+
+@dataclass(slots=True)
+class Transaction:
+    post_date: date
+    transaction_date: date
+
+    description: str
+    reference: str
+
+    fees: Decimal
+    amount: Decimal
+    balance: Decimal
+
+    page: int
+    line_number: int
+
+    statement_number: Optional[str] = None
+    source_pdf: Optional[str] = None
+
+    category: Optional[str] = None
+    notes: Optional[str] = None
+
+    @property
+    def money_in(self) -> Decimal:
+        return self.amount if self.amount > 0 else Decimal("0.00")
+
+    @property
+    def money_out(self) -> Decimal:
+        return abs(self.amount) if self.amount < 0 else Decimal("0.00")
